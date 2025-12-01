@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Мои видео{% endblock %}
+
+{% block content %}
+<section style="max-width: 960px; margin: 0 auto; padding: 32px;">
+    <h1 style="margin-bottom: 16px;">Очередь обработки видео</h1>
+    {% if jobs %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">ID</th>
+                        <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Файл</th>
+                        <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Статус</th>
+                        <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Создано</th>
+                        <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Обновлено</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #f0f0f0;">{{ job.id }}</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #f0f0f0;">{{ job.original_filename }}</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #f0f0f0;">{{ job.get_status_display }}</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #f0f0f0;">{{ job.created_at|date:"d.m.Y H:i" }}</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #f0f0f0;">{{ job.updated_at|date:"d.m.Y H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>У вас пока нет задач на обработку видео.</p>
+    {% endif %}
+</section>
+{% endblock %}
+
+

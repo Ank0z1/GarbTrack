@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Вход - GarbTrack{% endblock %}
+
+{% block content %}
+<section class="gt-card" style="max-width:480px;margin:0 auto;">
+    <h1 class="gt-section-title">Вход в систему</h1>
+    <p class="gt-section-subtitle">Используйте данные GarbTrack для доступа к мониторингу.</p>
+    <form method="post" class="gt-grid" style="gap:18px;">
+        {% csrf_token %}
+        <label>
+            Имя пользователя
+            <input type="text" name="username" class="gt-input" required>
+        </label>
+        <label>
+            Пароль
+            <input type="password" name="password" id="password" class="gt-input" required>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="showPassword">
+            Показать пароль
+        </label>
+        <button class="gt-button gt-button--primary" type="submit">Войти</button>
+    </form>
+    <div style="margin-top:16px;">
+        Нет аккаунта? <a href="{% url 'users:register' %}">Зарегистрироваться</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const toggle = document.getElementById('showPassword');
+    const passwordInput = document.getElementById('password');
+    if (toggle) {
+        toggle.addEventListener('change', function() {
+            passwordInput.type = this.checked ? 'text' : 'password';
+        });
+    }
+</script>
+{% endblock %}

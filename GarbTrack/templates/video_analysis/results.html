@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Результаты анализа - GarbTrack{% endblock %}
+
+{% block content %}
+<section class="gt-card">
+    <h1 class="gt-section-title">Результаты работы нейросети</h1>
+    <p class="gt-section-subtitle">История обработанных видео и ссылки на скачивание отчётов.</p>
+    <div class="gt-results-list">
+        {% for job in jobs %}
+            <div class="gt-results-row">
+                <div class="gt-results-row__title">
+                    {{ job.original_filename }}<br>
+                    <small>{{ job.created_at|date:"d.m.Y H:i" }}</small>
+                </div>
+                <div class="gt-results-row__status">
+                    <span class="gt-status-chip">{{ job.get_status_display }}</span>
+                </div>
+                <div class="gt-results-row__time">
+                    {% if job.processing_finished_at %}
+                        Завершено: {{ job.processing_finished_at|date:"d.m.Y H:i" }}
+                    {% else %}
+                        Обновлено: {{ job.updated_at|date:"H:i" }}
+                    {% endif %}
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    {% if job.processed_file %}
+                        <a class="gt-button gt-button--secondary" href="{{ job.processed_file.url }}" download>Скачать видео</a>
+                    {% endif %}
+                    {% if job.report_file %}
+                        <a class="gt-button gt-button--primary" href="{{ job.report_file.url }}" download>Скачать отчёт</a>
+                    {% elif job.status == 'error' %}
+                        <span style="color:#c53030;">Ошибка: {{ job.error_message }}</span>
+                    {% else %}
+                        <span>Готовится...</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="gt-job-meta" style="padding:0 18px 12px 18px; flex-direction:column; align-items:flex-start; gap:6px;">
+                <span>{{ job.fill_summary }}</span>
+                <span>Модель: {{ job.model_name }}</span>
+            </div>
+        {% empty %}
+            <p>Вы ещё не запускали обработку видео.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Загрузка видео - GarbTrack{% endblock %}
+
+{% block content %}
+<div class="gt-grid" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: flex-start;">
+    <section class="gt-card">
+        <h1 class="gt-section-title">Загрузка видео</h1>
+        <p class="gt-section-subtitle">
+            Поддерживается MP4 до 500 МБ. Модель: YOLOv8s (best_s_1.pt).
+        </p>
+        <form id="uploadForm" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label class="gt-upload-dropzone">
+                <div class="gt-upload-dropzone__title">Выберите MP4</div>
+                <div class="gt-upload-dropzone__subtitle" id="fileName">Файл не выбран</div>
+                <span class="gt-badge">1080p</span>
+                <input type="file" name="original_file" id="videoInput" accept=".mp4">
+            </label>
+            <div style="display:flex; gap:16px; margin-top:24px; flex-wrap:wrap;">
+                <button class="gt-button gt-button--primary" id="uploadButton" type="submit">
+                    Запустить
+                </button>
+                <button class="gt-button gt-button--secondary" type="button" onclick="document.getElementById('videoInput').click()">
+                    Выбрать MP4
+                </button>
+            </div>
+        </form>
+        <div id="liveJobCard" class="gt-job-card" style="margin-top:32px; display:none;">
+            <div class="gt-job-meta">
+                <span id="liveJobName"></span>
+                <span class="gt-status-chip" id="liveJobStatus">В очереди</span>
+            </div>
+            <div class="gt-progress">
+                <div class="gt-progress__bar" id="liveProgressBar"></div>
+            </div>
+            <div class="gt-job-meta">
+                <span>Осталось: <strong id="liveEta">—</strong></span>
+                <span id="liveUpdated">—</span>
+            </div>
+            <div style="display:flex; gap:12px;" id="liveActions"></div>
+        </div>
+    </section>
+
+    <section class="gt-card">
+        <h2 class="gt-section-title" style="font-size:22px;">Последние обработки</h2>
+        <div class="gt-grid" id="latestJobs" style="gap:16px;">
+            {% for job in latest_jobs %}
+                <article class="gt-job-card" data-job="{{ job.id }}">
+                    <div class="gt-job-meta">
+                        <strong>{{ job.original_filename }}</strong>
+                        <span class="gt-status-chip">{{ job.get_status_display }}</span>
+                    </div>
+                    <div class="gt-progress">
+                        <div class="gt-progress__bar" style="width: {{ job.progress }}%;"></div>
+                    </div>
+                    <div class="gt-job-meta">
+                        <span>{{ job.created_at|date:"d.m.Y H:i" }}</span>
+                        <span>{{ job.eta_display }}</span>
+                    </div>
+                    {% if job.processed_file %}
+                        <a class="gt-button gt-button--secondary" href="{{ job.processed_file.url }}" download>Скачать видео</a>
+                    {% else %}
+                        <span style="color:#7b8495;">Видео готовится...</span>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>Пока нет обработанных видео.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const fileInput = document.getElementById('videoInput');
+const fileNameLabel = document.getElementById('fileName');
+const uploadForm = document.getElementById('uploadForm');
+const uploadButton = document.getElementById('uploadButton');
+const liveCard = document.getElementById('liveJobCard');
+const liveJobName = document.getElementById('liveJobName');
+const liveStatus = document.getElementById('liveJobStatus');
+const liveProgress = document.getElementById('liveProgressBar');
+const liveEta = document.getElementById('liveEta');
+const liveUpdated = document.getElementById('liveUpdated');
+const liveActions = document.getElementById('liveActions');
+let pollTimer = null;
+
+if (fileInput) {
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            fileNameLabel.textContent = fileInput.files[0].name;
+        } else {
+            fileNameLabel.textContent = "Файл не выбран";
+        }
+    });
+}
+
+function getCsrfToken() {
+    const input = document.querySelector('input[name="csrfmiddlewaretoken"]');
+    return input ? input.value : '';
+}
+
+function startPolling(jobId) {
+    if (pollTimer) {
+        clearInterval(pollTimer);
+    }
+    liveCard.style.display = 'block';
+    pollTimer = setInterval(async () => {
+        const response = await fetch(`{% url 'video_analysis:job-status' 0 %}`.replace('0', jobId));
+        if (!response.ok) return;
+        const data = await response.json();
+        updateLiveCard(data);
+        if (data.status === 'done' || data.status === 'error') {
+            clearInterval(pollTimer);
+            // Обновляем страницу через 2 секунды после завершения обработки
+            if (data.status === 'done') {
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            }
+        }
+    }, 2000);
+}
+
+function updateLiveCard(data) {
+    liveJobName.textContent = data.filename;
+    liveStatus.textContent = data.status_label;
+    liveProgress.style.width = `${data.progress}%`;
+    liveEta.textContent = data.eta;
+    liveUpdated.textContent = `Обновлено: ${data.updated_label}`;
+    liveActions.innerHTML = '';
+    if (data.processed_file && data.status === 'done') {
+        const downloadLink = document.createElement('a');
+        downloadLink.className = 'gt-button gt-button--primary';
+        downloadLink.href = data.processed_file;
+        downloadLink.setAttribute('download', '');
+        downloadLink.textContent = 'Скачать результат';
+        liveActions.appendChild(downloadLink);
+    } else if (data.status === 'error' && data.error) {
+        const errorSpan = document.createElement('span');
+        errorSpan.style.color = '#c53030';
+        errorSpan.textContent = data.error;
+        liveActions.appendChild(errorSpan);
+    }
+}
+
+if (uploadForm) {
+    uploadForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!fileInput.files.length) {
+            alert('Выберите MP4 файл.');
+            return;
+        }
+        uploadButton.disabled = true;
+        const formData = new FormData();
+        formData.append('original_file', fileInput.files[0]);
+        formData.append('csrfmiddlewaretoken', getCsrfToken());
+        const response = await fetch("{% url 'video_analysis:upload-api' %}", {
+            method: 'POST',
+            body: formData,
+        });
+        uploadButton.disabled = false;
+        if (response.ok) {
+            const data = await response.json();
+            startPolling(data.job_id);
+        } else {
+            const error = await response.json();
+            alert('Ошибка загрузки: ' + JSON.stringify(error.errors));
+        }
+    });
+}
+</script>
+{% endblock %}
+

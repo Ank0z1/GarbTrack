@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GarbTrack Monitoring{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="gt-navbar">
+        <div class="gt-navbar__brand">
+            <span class="gt-logo">GarbTrack</span>
+            <span class="gt-tagline">MONITORING</span>
+        </div>
+        <nav class="gt-navbar__links">
+            <a href="{% url 'dashboard:dashboard-home' %}" class="gt-link {% if request.path == '/' or request.path == '/dashboard/' %}active{% endif %}">Обзор</a>
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'users:profile' %}" class="gt-link {% if 'profile' in request.path %}active{% endif %}">Личный кабинет</a>
+            {% endif %}
+            <a href="{% url 'reports:list' %}" class="gt-link {% if 'reports' in request.path %}active{% endif %}">Отчеты</a>
+            <a href="{% url 'cameras:list' %}" class="gt-link {% if 'cameras' in request.path %}active{% endif %}">Камеры</a>
+            <a href="{% url 'video_analysis:upload' %}" class="gt-link {% if 'video' in request.path and 'results' not in request.path %}active{% endif %}">Загрузка видео</a>
+            <a href="{% url 'video_analysis:results' %}" class="gt-link {% if 'results' in request.path %}active{% endif %}">Результаты</a>
+        </nav>
+        <div class="gt-navbar__user">
+            {% if request.user.is_authenticated %}
+                <span class="gt-user-name">{{ request.user.username }}</span>
+                <a class="gt-pill" href="{% url 'users:logout' %}">Выйти</a>
+            {% else %}
+                <a class="gt-pill" href="{% url 'users:login' %}">Войти</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="gt-page">
+        {% if messages %}
+            <div class="gt-messages">
+                {% for message in messages %}
+                    <div class="gt-message gt-message--{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="gt-footer">
+        <span>&copy; {% now "Y" %} GarbTrack</span>
+        <span class="gt-footer__tz">Самарский часовой пояс (UTC+4)</span>
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

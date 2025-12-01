@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Отчёты - GarbTrack{% endblock %}
+
+{% block content %}
+<section class="gt-card">
+    <h1 class="gt-section-title">Отчёты</h1>
+    <p class="gt-section-subtitle">Сводка обработанных контейнеров и скачивание отчётов.</p>
+    <div class="gt-job-meta" style="margin-bottom:24px;">
+        <span>Заполненных контейнеров за последние задачи:</span>
+        <strong>{{ total_filled }}</strong>
+    </div>
+    <div class="gt-results-list">
+        {% for job in jobs %}
+            <div class="gt-results-row">
+                <div class="gt-results-row__title">
+                    {{ job.original_filename }}<br>
+                    <small>{{ job.created_at|date:"d.m.Y H:i" }}</small>
+                </div>
+                <div class="gt-results-row__status">
+                    <span class="gt-status-chip">{{ job.get_status_display }}</span>
+                </div>
+                <div class="gt-results-row__time">
+                    Детекций: {{ job.detections|length }}
+                </div>
+                <div>
+                    {% if job.report_file %}
+                        <a class="gt-button gt-button--primary" href="{{ job.report_file.url }}" download>Скачать отчёт</a>
+                    {% else %}
+                        <span>Готовится...</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <p>Отчётов ещё нет.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+

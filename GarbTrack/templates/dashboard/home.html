@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Обзор - GarbTrack{% endblock %}
+
+{% block content %}
+<section class="gt-card">
+    <h1 class="gt-section-title">Обзор площадок</h1>
+    <p class="gt-section-subtitle">Актуальные показатели системы мониторинга контейнеров.</p>
+    <div class="gt-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <div class="gt-job-card">
+            <span class="gt-badge">Контейнеры</span>
+            <div class="stat-number">{{ total_cameras }}</div>
+            <small>Всего в системе</small>
+        </div>
+        <div class="gt-job-card">
+            <span class="gt-badge" style="background:#e6f7ff;color:#036fad;">Активные камеры</span>
+            <div class="stat-number">{{ active_cameras }}</div>
+            <small>Работают сейчас</small>
+        </div>
+        <div class="gt-job-card">
+            <span class="gt-badge" style="background:#fff3e6;color:#b45309;">Готовы к вывозу</span>
+            <div class="stat-number">{{ filled_containers }}</div>
+            <small>Контейнеров заполнено</small>
+        </div>
+    </div>
+</section>
+{% endblock %}

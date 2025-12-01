@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Камеры - GarbTrack{% endblock %}
+
+{% block content %}
+<section class="gt-card">
+    <h1 class="gt-section-title">Камеры</h1>
+    <p class="gt-section-subtitle">Статусы подключений и последние проверки.</p>
+    <div class="gt-results-list">
+        {% for camera in cameras %}
+            <div class="gt-results-row">
+                <div class="gt-results-row__title">
+                    {{ camera.name }}<br>
+                    <small>{{ camera.address }}</small>
+                </div>
+                <div class="gt-results-row__status">
+                    <span class="gt-status-chip" style="background: {% if camera.status == 'active' %}#d1f7e6{% else %}#ffe4e4{% endif %}; color:{% if camera.status == 'active' %}#0c6241{% else %}#7a1d1d{% endif %};">
+                        {% if camera.status == 'active' %}Работает{% else %}Отключена{% endif %}
+                    </span>
+                </div>
+                <div class="gt-results-row__time">
+                    Последняя проверка: {{ camera.last_check }}
+                </div>
+                <div>
+                    <button class="gt-button gt-button--secondary" type="button">Детали</button>
+                </div>
+            </div>
+        {% empty %}
+            <p>Камеры ещё не добавлены.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+

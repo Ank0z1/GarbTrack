@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет - GarbTrack{% endblock %}
+
+{% block content %}
+<div class="gt-grid" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
+    <section class="gt-card">
+        <h1 class="gt-section-title">Личный кабинет</h1>
+        <p class="gt-section-subtitle">Все данные аккаунта и доступ к API-ключу.</p>
+
+        <div class="gt-grid">
+            <div>
+                <div class="gt-profile-field">
+                    <label>Имя пользователя</label>
+                    <strong>{{ request.user.username }}</strong>
+                </div>
+                <div class="gt-profile-field">
+                    <label>Email</label>
+                    <strong>{{ request.user.email|default:"—" }}</strong>
+                </div>
+                <div class="gt-profile-field">
+                    <label>Дата регистрации</label>
+                    <strong>{{ request.user.date_joined|date:"d.m.Y H:i" }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 32px;">
+            <label>API-ключ</label>
+            <div style="display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
+                <code style="flex:1; background:#0f172a; color:#0dffb2; padding:12px 16px; border-radius:12px;">
+                    {{ profile.api_key }}
+                </code>
+                <button class="gt-button gt-button--secondary" onclick="navigator.clipboard.writeText('{{ profile.api_key }}')">
+                    Скопировать
+                </button>
+                <form method="post" action="{% url 'users:regenerate-key' %}">
+                    {% csrf_token %}
+                    <button class="gt-button gt-button--primary" type="submit">Сгенерировать новый</button>
+                </form>
+            </div>
+            <p class="gt-section-subtitle" style="margin-top: 12px;">Используйте заголовок <strong>X-API-Key</strong> в запросах к API.</p>
+        </div>
+    </section>
+</div>
+{% endblock %}
+

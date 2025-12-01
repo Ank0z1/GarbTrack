@@ -1,0 +1,343 @@
+:root {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f6fb;
+    color: #0f172a;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at 20% 20%, #16223c, #060a13 70%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #0f172a;
+}
+
+.gt-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(6, 10, 19, 0.85);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.gt-navbar__brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.gt-logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: #fff;
+}
+
+.gt-tagline {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #6b778e;
+}
+
+.gt-navbar__links {
+    display: flex;
+    gap: 18px;
+}
+
+.gt-link {
+    color: #cbd5f5;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+    font-weight: 500;
+}
+
+.gt-link.active,
+.gt-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.gt-navbar__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+}
+
+.gt-user-name {
+    font-weight: 600;
+}
+
+.gt-pill {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #1cd267;
+    color: #041215;
+    font-weight: 600;
+}
+
+.gt-page {
+    flex: 1;
+    padding: 48px;
+    background: #f5f6fb;
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+    margin-top: -20px;
+}
+
+.gt-footer {
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    color: #8f9ba8;
+    font-size: 14px;
+    background: rgba(6, 10, 19, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gt-messages {
+    margin-bottom: 16px;
+    display: grid;
+    gap: 12px;
+}
+
+.gt-message {
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 500;
+}
+
+.gt-message--success {
+    background: #d1f7e6;
+    color: #0c6241;
+}
+
+.gt-message--error {
+    background: #ffe4e4;
+    color: #7a1d1d;
+}
+
+.gt-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 35px 80px rgba(15, 23, 42, 0.12);
+}
+
+.gt-section-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #0f172a;
+}
+
+.gt-section-subtitle {
+    color: #57647a;
+    margin-bottom: 32px;
+}
+
+.gt-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.gt-progress {
+    width: 100%;
+    height: 8px;
+    background: #edf0f7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.gt-progress__bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #0dff9c, #0fa0ff);
+    transition: width 0.3s ease;
+}
+
+.gt-status-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #edf3ff;
+    color: #0b3c80;
+}
+
+.gt-button {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gt-button--primary {
+    background: linear-gradient(135deg, #00ffb2, #0fa0ff);
+    color: #032b2e;
+    box-shadow: 0 15px 40px rgba(0, 255, 178, 0.35);
+}
+
+.gt-button--secondary {
+    background: rgba(4, 18, 21, 0.08);
+    color: #041215;
+}
+
+.gt-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.gt-upload-dropzone {
+    border: none;
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    background: #fdfdff;
+    transition: border 0.2s ease, background 0.2s ease;
+}
+
+.gt-upload-dropzone:hover {
+    background: #f4fbff;
+}
+
+.gt-upload-dropzone input {
+    display: none;
+}
+
+.gt-upload-dropzone__title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.gt-upload-dropzone__subtitle {
+    color: #7f8899;
+    margin-bottom: 16px;
+}
+
+.gt-job-card {
+    border: 1px solid #edf0f7;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gt-job-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #5a6578;
+    font-size: 14px;
+}
+
+.gt-badge {
+    background: #ecf1fe;
+    color: #2d3c70;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.gt-results-list {
+    display: grid;
+    gap: 18px;
+}
+
+.gt-results-row {
+    display: grid;
+    grid-template-columns: 1fr 140px 120px 200px;
+    gap: 12px;
+    align-items: center;
+    padding: 18px;
+    border: 1px solid #edf0f7;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.gt-results-row__title {
+    font-weight: 600;
+}
+
+.gt-results-row__status {
+    justify-self: center;
+}
+
+.gt-results-row__time {
+    color: #667085;
+}
+
+.gt-input {
+    width: 100%;
+    border: 1px solid #dbe1ef;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    margin-top: 6px;
+    box-sizing: border-box;
+}
+
+.gt-input:focus {
+    outline: none;
+    border-color: #0fa0ff;
+    box-shadow: 0 0 0 3px rgba(15, 160, 255, 0.15);
+}
+
+.stat-number {
+    font-size: 42px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.gt-detections {
+    width: 100%;
+    display: grid;
+    gap: 6px;
+}
+
+.gt-detections__row {
+    display: grid;
+    grid-template-columns: 1fr 160px 60px;
+    align-items: center;
+    border: 1px solid #edf0f7;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.gt-profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.gt-profile-field label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7b8495;
+}
+
+.gt-profile-field strong {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+}
+

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - GarbTrack{% endblock %}
+
+{% block content %}
+<section class="gt-card" style="max-width:520px;margin:0 auto;">
+    <h1 class="gt-section-title">Создать аккаунт</h1>
+    <p class="gt-section-subtitle">Укажите email, чтобы получать уведомления и отчёты.</p>
+    <form method="post" class="gt-grid" style="gap:18px;">
+        {% csrf_token %}
+        <label>
+            Имя пользователя
+            <input type="text" name="username" class="gt-input" required value="{{ form.username.value|default:'' }}">
+            {{ form.username.errors }}
+        </label>
+        <label>
+            Email
+            <input type="email" name="email" class="gt-input" required value="{{ form.email.value|default:'' }}">
+            {{ form.email.errors }}
+        </label>
+        <label>
+            Пароль
+            <input type="password" name="password1" id="password1" class="gt-input" required>
+            {{ form.password1.errors }}
+        </label>
+        <label>
+            Подтверждение пароля
+            <input type="password" name="password2" id="password2" class="gt-input" required>
+            {{ form.password2.errors }}
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="showPassword">
+            Показать пароли
+        </label>
+        <button class="gt-button gt-button--primary" type="submit">Зарегистрироваться</button>
+    </form>
+    <div style="margin-top:16px;">
+        Уже есть доступ? <a href="{% url 'users:login' %}">Войти</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const toggler = document.getElementById('showPassword');
+    const pass1 = document.getElementById('password1');
+    const pass2 = document.getElementById('password2');
+    if (toggler) {
+        toggler.addEventListener('change', function() {
+            const type = this.checked ? 'text' : 'password';
+            pass1.type = type;
+            pass2.type = type;
+        });
+    }
+</script>
+{% endblock %}
